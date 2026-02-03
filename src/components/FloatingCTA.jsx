@@ -1,25 +1,65 @@
-export default function FloatingCTA() {
-  return (
-    <div className="fixed bottom-6 right-6 flex flex-col gap-3 z-50">
+import { PhoneCall, MessageCircle, ArrowUp } from "lucide-react";
+import { useEffect, useState } from "react";
 
-      {/* Call */}
+export default function FloatingCTA() {
+  const [showScroll, setShowScroll] = useState(false);
+
+  // Show scroll button only after scrolling down
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowScroll(window.scrollY > 300);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Scroll to Top Function
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
+  return (
+    <div className="fixed bottom-6 right-6 flex flex-col gap-4 z-50">
+
+      {/* Call Icon */}
       <a
         href="tel:+919999999999"
-        className="bg-navy text-white px-4 py-3 rounded-full shadow-lg text-sm"
+        className="w-14 h-14 flex items-center justify-center rounded-full 
+        bg-blue-600 border border-white/20 
+        shadow-xl hover:shadow-2xl hover:scale-110 transition-all duration-300 
+        text-white"
       >
-        📞 Call
+        <PhoneCall className="w-6 h-6" />
       </a>
 
-      {/* WhatsApp */}
+      {/* WhatsApp Icon */}
       <a
         href="https://wa.me/919999999999"
         target="_blank"
         rel="noopener noreferrer"
-        className="bg-green-500 text-white px-4 py-3 rounded-full shadow-lg text-sm"
+        className="w-14 h-14 flex items-center justify-center rounded-full 
+        bg-green-500 shadow-xl hover:shadow-2xl hover:scale-110 
+        transition-all duration-300 text-white"
       >
-        💬 WhatsApp
+        <MessageCircle className="w-6 h-6" />
       </a>
 
+      {/* Scroll To Top Icon */}
+      {showScroll && (
+        <button
+          onClick={scrollToTop}
+          className="w-14 h-14 flex items-center justify-center rounded-full 
+          bg-black/70 backdrop-blur-xl border border-white/20
+          shadow-xl hover:shadow-2xl hover:scale-110 transition-all duration-300 
+          text-white animate-pulse"
+        >
+          <ArrowUp className="w-6 h-6" />
+        </button>
+      )}
     </div>
   );
 }
